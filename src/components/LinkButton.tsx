@@ -1,3 +1,4 @@
+import { Icon } from "@iconify/react";
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
@@ -26,7 +27,7 @@ export function LinkButton({
   return (
     <Link className={classes} {...props}>
       {children}
-      {withArrow ? <span aria-hidden="true">Arrow</span> : null}
+      {withArrow ? <Icon icon="lucide:arrow-right" aria-hidden="true" /> : null}
     </Link>
   );
 }
