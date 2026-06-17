@@ -1,18 +1,5 @@
 import Link from "next/link";
-
-const navLinks = [
-  { href: "/work", label: "Work" },
-  { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" }
-];
-
-const serviceLinks = [
-  "Production",
-  "Post-production",
-  "Campaign Films",
-  "Creator Content"
-];
+import { navLinks, services } from "@/data/site";
 
 const socialLinks = ["Instagram", "YouTube", "LinkedIn"];
 
@@ -45,8 +32,8 @@ export function SiteFooter() {
           <div>
             <h2>Services</h2>
             <ul>
-              {serviceLinks.map((service) => (
-                <li key={service}>{service}</li>
+              {services.slice(0, 4).map((service) => (
+                <li key={service.title}>{service.title}</li>
               ))}
             </ul>
           </div>

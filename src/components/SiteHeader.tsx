@@ -2,13 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-
-const navItems = [
-  { href: "/work", label: "Work" },
-  { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" }
-];
+import { navLinks } from "@/data/site";
 
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -23,7 +17,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {navItems.map((item) => (
+          {navLinks.map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
@@ -45,6 +39,7 @@ export function SiteHeader() {
           <span className="menu-toggle__lines" aria-hidden="true">
             <span />
             <span />
+            <span />
           </span>
         </button>
       </div>
@@ -55,7 +50,7 @@ export function SiteHeader() {
         data-open={isMenuOpen}
       >
         <nav className="mobile-nav__inner page-container" aria-label="Mobile navigation">
-          {navItems.map((item) => (
+          {navLinks.map((item) => (
             <Link key={item.href} href={item.href} onClick={closeMenu}>
               {item.label}
             </Link>

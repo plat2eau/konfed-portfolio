@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { proofItems } from "@/data/site";
 
 export default function HomePage() {
   return (
@@ -13,8 +14,11 @@ export default function HomePage() {
 
           <h1 id="home-hero-title">
             <span>Premium media</span>
-            <span>for brands, creators,</span>
-            <span>and artists.</span>
+            <span className="desktop-line">for brands, creators,</span>
+            <span className="desktop-line">and artists.</span>
+            <span className="mobile-line">for brands,</span>
+            <span className="mobile-line">creators, and</span>
+            <span className="mobile-line">artists.</span>
           </h1>
 
           <p className="home-hero__lede">
@@ -55,21 +59,13 @@ export default function HomePage() {
 
       <section className="home-proof" aria-label="Konfed Media strengths">
         <div className="home-proof__inner page-container">
-          <article>
-            <span>01</span>
-            <h2>Shoot</h2>
-            <p>Video production for brands, creators, and campaigns.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h2>Edit</h2>
-            <p>Post-production, reels, color, audio, and retouching.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h2>Deliver</h2>
-            <p>Platform-ready content for social, ads, and launch campaigns.</p>
-          </article>
+          {proofItems.map((item, index) => (
+            <article key={item.title}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h2>{item.title}</h2>
+              <p>{item.description}</p>
+            </article>
+          ))}
         </div>
       </section>
     </main>
